@@ -1,0 +1,113 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import CTASection from '../components/CTASection.astro';
+---
+
+<BaseLayout title="About" description="Meet Jennifer Peck — digital strategist, funnel architect, and ads expert helping small businesses scale.">
+  <Hero
+    headline="Hey, I'm Jen!"
+    subhead="Digital strategist, funnel architect, and your biggest growth cheerleader."
+    align="center"
+  />
+
+  <section class="section-padding bg-surface">
+    <div class="container-narrow">
+      <div class="mx-auto max-w-4xl">
+        <div class="flex flex-col items-center gap-10 md:flex-row md:items-start">
+          <!-- Photo placeholder -->
+          <div class="flex-shrink-0">
+            <div class="h-64 w-64 overflow-hidden rounded-2xl bg-brand-100">
+              <img
+                src="/images/jen-headshot.jpg"
+                alt="Jennifer Peck"
+                class="h-full w-full object-cover"
+                loading="lazy"
+              />
+            </div>
+          </div>
+
+          <div class="flex-1 space-y-5 text-text-muted leading-relaxed">
+            <p>
+              I'm a digital strategist who helps small and medium business owners cut through the noise and
+              actually grow. Whether it's building a sales funnel that converts, running Facebook and Instagram
+              ad campaigns, or figuring out your overall digital strategy — I'm here to make the complicated
+              stuff simple.
+            </p>
+            <p>
+              I started my career in corporate marketing, but quickly realized my passion was helping
+              entrepreneurs and small business owners who are doing incredible work but don't have the time
+              (or desire) to become marketing experts. That's my job.
+            </p>
+            <p>
+              My approach is hands-on and collaborative. I don't believe in cookie-cutter solutions. Every
+              business is different, and your strategy should be too. I take the time to understand your goals,
+              your audience, and your unique strengths — then build a plan that plays to them.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- What I Believe -->
+  <section class="section-padding bg-surface-alt">
+    <div class="container-narrow">
+      <h2 class="text-center text-3xl font-bold md:text-4xl">What I Believe</h2>
+
+      <div class="mx-auto mt-12 grid max-w-4xl gap-8 md:grid-cols-2">
+        <div class="rounded-xl border border-border bg-white p-6">
+          <h3 class="text-lg font-semibold text-brand-700">Strategy First</h3>
+          <p class="mt-2 text-sm text-text-muted">Tactics without strategy is just noise. Every campaign starts with a clear plan aligned to your goals.</p>
+        </div>
+        <div class="rounded-xl border border-border bg-white p-6">
+          <h3 class="text-lg font-semibold text-brand-700">Data-Driven Decisions</h3>
+          <p class="mt-2 text-sm text-text-muted">Gut feelings are great, but numbers don't lie. I track, measure, and optimize everything.</p>
+        </div>
+        <div class="rounded-xl border border-border bg-white p-6">
+          <h3 class="text-lg font-semibold text-brand-700">Collaboration Over Delegation</h3>
+          <p class="mt-2 text-sm text-text-muted">You know your business best. I bring the marketing expertise, you bring the vision. Together we build something great.</p>
+        </div>
+        <div class="rounded-xl border border-border bg-white p-6">
+          <h3 class="text-lg font-semibold text-brand-700">Transparency Always</h3>
+          <p class="mt-2 text-sm text-text-muted">No jargon, no hidden fees, no smoke and mirrors. You'll always know exactly what I'm doing and why.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section class="section-padding bg-surface">
+    <div class="container-narrow">
+      <h2 class="text-center text-3xl font-bold md:text-4xl">My Toolbox</h2>
+      <p class="mx-auto mt-4 max-w-2xl text-center text-text-muted">
+        Years of hands-on experience across the digital marketing landscape.
+      </p>
+
+      <div class="mx-auto mt-10 grid max-w-3xl gap-4 sm:grid-cols-2">
+        {[
+          'Facebook & Instagram Ads',
+          'Sales Funnel Design',
+          'Email Marketing Automation',
+          'Landing Page Optimization',
+          'Google Analytics & Tracking',
+          'Content Strategy',
+          'A/B Testing & CRO',
+          'Social Media Strategy',
+        ].map((skill) => (
+          <div class="flex items-center gap-3 rounded-lg border border-border bg-white p-4">
+            <svg class="h-5 w-5 flex-shrink-0 text-brand-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+            <span class="font-medium">{skill}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CTASection
+    headline="Let's Work Together"
+    subtext="Ready to take your business to the next level? I'd love to hear about your goals."
+    ctaLabel="Book a Free Discovery Call"
+    ctaHref="/contact"
+  />
+</BaseLayout>

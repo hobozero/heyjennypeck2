@@ -1,0 +1,35 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  icon?: string;
+  href?: string;
+}
+
+const { title, description, icon, href } = Astro.props;
+const Tag = href ? 'a' : 'div';
+---
+
+<Tag
+  href={href}
+  class:list={[
+    'group flex flex-col rounded-xl border border-border bg-surface p-6 shadow-sm transition-all',
+    href && 'hover:shadow-md hover:border-brand-200 hover:-translate-y-0.5',
+  ]}
+>
+  {icon && (
+    <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-brand-50 text-brand-600 group-hover:bg-brand-100 transition-colors">
+      <Fragment set:html={icon} />
+    </div>
+  )}
+  <h3 class="text-lg font-semibold text-text">{title}</h3>
+  <p class="mt-2 text-sm leading-relaxed text-text-muted">{description}</p>
+  {href && (
+    <span class="mt-4 inline-flex items-center gap-1 text-sm font-medium text-brand-600">
+      Learn more
+      <svg class="h-4 w-4 transition-transform group-hover:translate-x-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+      </svg>
+    </span>
+  )}
+</Tag>

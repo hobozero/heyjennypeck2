@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import TestimonialCard from '../components/TestimonialCard.astro';
+import CTASection from '../components/CTASection.astro';
+import { getCollection } from 'astro:content';
+
+const testimonials = (await getCollection('testimonials')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout title="Results" description="Read what clients say about working with Jennifer Peck — real results from real businesses.">
+  <Hero
+    headline="Client Results"
+    subhead="Real stories from real businesses. Here's what it's like working with me."
+    align="center"
+  />
+
+  <!-- Testimonials Grid -->
+  <section class="section-padding bg-surface">
+    <div class="container-narrow">
+      {testimonials.length > 0 ? (
+        <div class="grid gap-8 md:grid-cols-2">
+          {testimonials.map((t) => (
+            <TestimonialCard
+              name={t.data.name}
+              role={t.data.role}
+              company={t.data.company}
+              quote={t.body || ''}
+              photo={t.data.photo}
+              url={t.data.url}
+            />
+          ))}
+        </div>
+      ) : (
+        <p class="text-center text-text-muted">Testimonials coming soon!</p>
+      )}
+    </div>
+  </section>
+
+  <CTASection
+    headline="Want Results Like These?"
+    subtext="Let's discuss how I can help your business grow with a tailored digital strategy."
+    ctaLabel="Book a Free Discovery Call"
+    ctaHref="/contact"
+  />
+</BaseLayout>

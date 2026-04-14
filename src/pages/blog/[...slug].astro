@@ -1,0 +1,66 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+
+const formattedDate = new Date(post.data.pubDate).toLocaleDateString('en-US', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+});
+---
+
+<BaseLayout title={post.data.title} description={post.data.description}>
+  <article class="section-padding bg-surface">
+    <div class="container-narrow">
+      <div class="mx-auto max-w-3xl">
+        <!-- Header -->
+        <header class="mb-10">
+          {post.data.tags && post.data.tags.length > 0 && (
+            <div class="mb-4 flex flex-wrap gap-2">
+              {post.data.tags.map((tag: string) => (
+                <span class="rounded-full bg-brand-100 px-3 py-1 text-xs font-medium text-brand-700">{tag}</span>
+              ))}
+            </div>
+          )}
+          <h1 class="text-3xl font-bold leading-tight md:text-4xl lg:text-5xl">{post.data.title}</h1>
+          <p class="mt-4 text-text-muted">
+            <time datetime={post.data.pubDate.toISOString()}>{formattedDate}</time>
+          </p>
+        </header>
+
+        {post.data.heroImage && (
+          <img
+            src={post.data.heroImage}
+            alt={post.data.title}
+            class="mb-10 w-full rounded-xl object-cover"
+            loading="lazy"
+          />
+        )}
+
+        <!-- Body -->
+        <div class="prose prose-lg max-w-none prose-headings:font-bold prose-a:text-brand-600 prose-a:no-underline hover:prose-a:underline">
+          <Content />
+        </div>
+
+        <!-- Back -->
+        <div class="mt-12 border-t border-border pt-8">
+          <a href="/blog" class="inline-flex items-center gap-2 text-sm font-semibold text-brand-600 hover:text-brand-700 transition-colors">
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+            Back to all posts
+          </a>
+        </div>
+      </div>
+    </div>
+  </article>
+</BaseLayout>

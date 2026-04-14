@@ -1,0 +1,93 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[[redirects]]
+  from = "/what-i-do"
+  to = "/services"
+  status = 301
+
+[[redirects]]
+  from = "/what-i-do/"
+  to = "/services"
+  status = 301
+
+[[redirects]]
+  from = "/facebook-ads"
+  to = "/services"
+  status = 301
+
+[[redirects]]
+  from = "/facebook-ads/"
+  to = "/services"
+  status = 301
+
+[[redirects]]
+  from = "/facebook-ads/ads-packages"
+  to = "/services"
+  status = 301
+
+[[redirects]]
+  from = "/facebook-ads/ads-packages/"
+  to = "/services"
+  status = 301
+
+[[redirects]]
+  from = "/about-me"
+  to = "/about"
+  status = 301
+
+[[redirects]]
+  from = "/about-me/"
+  to = "/about"
+  status = 301
+
+[[redirects]]
+  from = "/lets-chat"
+  to = "/contact"
+  status = 301
+
+[[redirects]]
+  from = "/lets-chat/"
+  to = "/contact"
+  status = 301
+
+[[redirects]]
+  from = "/testimonials"
+  to = "/results"
+  status = 301
+
+[[redirects]]
+  from = "/testimonials/"
+  to = "/results"
+  status = 301
+
+[[redirects]]
+  from = "/track-conversions"
+  to = "/blog/tracking-conversions-facebook-pixel"
+  status = 301
+
+[[redirects]]
+  from = "/track-conversions/"
+  to = "/blog/tracking-conversions-facebook-pixel"
+  status = 301
+
+[[redirects]]
+  from = "/mobile-responsive-videos"
+  to = "/blog/mobile-responsive-videos"
+  status = 301
+
+[[redirects]]
+  from = "/mobile-responsive-videos/"
+  to = "/blog/mobile-responsive-videos"
+  status = 301
+
+[[redirects]]
+  from = "/seo-best-practices-blogs"
+  to = "/blog/seo-best-practices-blogs"
+  status = 301
+
+[[redirects]]
+  from = "/seo-best-practices-blogs/"
+  to = "/blog/seo-best-practices-blogs"
+  status = 301

@@ -1,0 +1,38 @@
+---
+import { siteConfig } from '../config';
+
+const { mailerlite } = siteConfig;
+---
+
+{mailerlite.enabled && (
+  <div class="border-b border-border bg-brand-50">
+    <div class="container-narrow py-12 text-center">
+      <h3 class="text-xl font-bold text-brand-800">{mailerlite.leadMagnetTitle}</h3>
+      <p class="mx-auto mt-2 max-w-xl text-sm text-text-muted">
+        {mailerlite.leadMagnetDescription}
+      </p>
+      <form
+        action={mailerlite.formActionUrl}
+        method="POST"
+        class="mx-auto mt-6 flex max-w-md flex-col gap-3 sm:flex-row"
+      >
+        <input
+          type="email"
+          name="email"
+          required
+          placeholder="Enter your email"
+          class="flex-1 rounded-lg border border-border bg-surface px-4 py-2.5 text-sm text-text placeholder:text-text-muted focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 focus:outline-none"
+        />
+        <button
+          type="submit"
+          class="rounded-lg bg-accent-500 px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-accent-600"
+        >
+          Send It To Me!
+        </button>
+      </form>
+      <p class="mt-3 text-xs text-text-muted">
+        Your information will <em>never</em> be shared or sold to a 3rd party.
+      </p>
+    </div>
+  </div>
+)}

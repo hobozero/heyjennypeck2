@@ -1,0 +1,48 @@
+---
+interface Props {
+  headline: string;
+  subhead?: string;
+  ctaLabel?: string;
+  ctaHref?: string;
+  align?: 'left' | 'center';
+}
+
+const {
+  headline,
+  subhead,
+  ctaLabel,
+  ctaHref,
+  align = 'center',
+} = Astro.props;
+---
+
+<section class="relative overflow-hidden bg-gradient-to-br from-brand-900 via-brand-800 to-brand-950 text-white">
+  <div class="absolute inset-0 bg-[url('/images/hero-pattern.svg')] opacity-10"></div>
+  <div class:list={[
+    'container-narrow relative z-10 py-24 md:py-32',
+    align === 'center' ? 'text-center' : 'text-left',
+  ]}>
+    <h1 class="text-4xl font-extrabold tracking-tight md:text-5xl lg:text-6xl">
+      {headline}
+    </h1>
+    {subhead && (
+      <p class:list={[
+        'mt-6 text-lg text-brand-200 md:text-xl leading-relaxed',
+        align === 'center' && 'mx-auto max-w-2xl',
+      ]}>
+        {subhead}
+      </p>
+    )}
+    {ctaLabel && ctaHref && (
+      <div class="mt-10">
+        <a
+          href={ctaHref}
+          class="inline-block rounded-lg bg-accent-500 px-8 py-3.5 text-base font-semibold text-white shadow-lg transition-colors hover:bg-accent-600"
+        >
+          {ctaLabel}
+        </a>
+      </div>
+    )}
+    <slot />
+  </div>
+</section>

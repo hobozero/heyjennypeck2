@@ -1,0 +1,41 @@
+---
+interface Props {
+  headline: string;
+  subtext?: string;
+  ctaLabel: string;
+  ctaHref: string;
+  variant?: 'brand' | 'light';
+}
+
+const { headline, subtext, ctaLabel, ctaHref, variant = 'brand' } = Astro.props;
+---
+
+<section class:list={[
+  'section-padding',
+  variant === 'brand' ? 'bg-brand-600 text-white' : 'bg-surface-muted text-text',
+]}>
+  <div class="container-narrow text-center">
+    <h2 class="text-3xl font-bold md:text-4xl">{headline}</h2>
+    {subtext && (
+      <p class:list={[
+        'mx-auto mt-4 max-w-2xl text-lg',
+        variant === 'brand' ? 'text-brand-100' : 'text-text-muted',
+      ]}>
+        {subtext}
+      </p>
+    )}
+    <div class="mt-8">
+      <a
+        href={ctaHref}
+        class:list={[
+          'inline-block rounded-lg px-8 py-3.5 text-base font-semibold shadow-sm transition-colors',
+          variant === 'brand'
+            ? 'bg-white text-brand-700 hover:bg-brand-50'
+            : 'bg-brand-600 text-white hover:bg-brand-700',
+        ]}
+      >
+        {ctaLabel}
+      </a>
+    </div>
+  </div>
+</section>
